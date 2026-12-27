@@ -1,0 +1,493 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Konzertradar</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f1;color:#20211f;font:15px/1.5 system-ui,sans-serif}main,header{width:min(1140px,92%);margin:auto}header,.row,nav,form,.actions{display:flex;align-items:center;gap:14px}header,.row{justify-content:space-between}header{height:82px}strong{font-size:21px;letter-spacing:-1px;display:flex;align-items:center;gap:9px}button,a,input,select,textarea{font:inherit;color:inherit}button,a{cursor:pointer}button,.btn{border:1px solid #dcdcd5;background:white;border-radius:10px;font-size:14px;font-weight:650;padding:11px 16px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}button:hover,.btn:hover{border-color:#262622}button:disabled{opacity:.55}.dark{background:#1e201e;color:white;border:0}.hero{position:relative;background:#ff6939;border-radius:22px;overflow:hidden;padding:39px 4% 78px}.hero svg{position:absolute;height:100%;width:61%;right:0;top:0}h1{font-size:clamp(46px,6.6vw,86px);line-height:1;letter-spacing:-.075em;margin:15px 0;position:relative}.over,small,label{font-size:12px;font-weight:650}.over{letter-spacing:2px}.hero p{margin:0;position:relative;font-size:16px}form{position:relative;margin:-42px 3% 42px;padding:20px;background:white;border:1px solid #e8e6de;box-shadow:0 6px 14px #23160609;border-radius:16px;align-items:end}form label{flex:1;min-width:0}form label:first-child{flex:1.45}input:not([type=checkbox]),select,textarea{width:100%;border:1px solid #dadbd5;background:white;border-radius:9px;padding:11px;font-size:15px;font-weight:500;display:block;margin-top:5px;height:47px}form button{height:47px;padding-inline:24px}nav{border-bottom:1px solid #d8d9d2;gap:28px}nav button{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;padding:13px 0;font-size:17px}nav button.on{border-color:#f65b28}nav label{margin-left:auto;font-size:13px}input{accent-color:#ed5421}#list{margin:22px 0}.empty{text-align:center;padding:35px 16px;background:#fff;border-radius:16px;border:1px solid #e5e3db}.empty p{color:#696b65;max-width:470px;margin:6px auto 18px}h2{font-size:23px;margin:9px 0 0;letter-spacing:-.8px}.orange{background:#ff6836;border-color:transparent}.muted,footer,details{color:#60625c;font-size:13px}footer{margin:26px 0 50px}summary{cursor:pointer;font-weight:600}dialog{border:none;border-radius:18px;padding:26px;width:min(480px,94%);color:inherit}dialog::backdrop{background:#17181177}dialog label{display:block;margin:14px 0}textarea{height:100px}code{overflow-wrap:anywhere}article{display:grid;grid-template-columns:90px 1.7fr 1fr 1.35fr 82px;align-items:center;gap:12px;background:white;border:1px solid #e5e3db;border-radius:14px;padding:19px;margin:10px 0}article b{font-size:17px}article a,article button{font-size:13px;padding:6px}article div{overflow-wrap:anywhere}.Verfügbar{color:#117845}.Ausverkauft,#error{color:#b12f22}.Restkarten{background:#ffde72}.tag{color:#ae3a14;font-size:13px;font-weight:700}#error{white-space:pre-line}#msg{font-size:14px}#msg:empty{display:none}.actions{gap:4px;flex-wrap:wrap}#status{margin-top:12px}#status div{margin-bottom:5px}
+@media(max-width:780px){form{display:grid;grid-template-columns:1fr 1fr;margin:-32px 3% 24px;gap:10px;padding:14px}form button{padding:8px}.hero{padding:30px 6% 65px}.hero svg{opacity:.42;right:-19%}.hero p{max-width:65%;font-size:14px}header{height:70px}header button{padding:9px;font-size:12px}strong{font-size:18px}nav{gap:17px;flex-wrap:wrap}nav label{width:100%;margin:0 0 10px}article{grid-template-columns:68px 1fr;gap:8px}article div:nth-child(n+3){grid-column:2}.row{flex-wrap:wrap}h1{font-size:clamp(37px,11vw,64px)}}
+header{display:grid;grid-template-columns:1fr auto 1fr;height:auto;padding:12px 0;gap:12px}
+#account{justify-self:end;background:#ff6836;border:0;padding:9px 14px}
+#importInfo{text-align:center;font-size:13px;color:#50524c;line-height:1.35}
+.hero{padding:21px 3% 48px;border-radius:17px}
+.hero svg{width:57%}
+.hero p{font-size:15px}
+h1{font-size:clamp(44px,5vw,62px);margin:7px 0 9px}
+.over{font-size:11px}
+#search{padding:13px 16px;margin:-28px 2% 16px;gap:12px;border-radius:13px}
+#search input,#search select,#refresh{height:42px}
+#search input,#search select{margin-top:3px;padding:8px 10px}
+#report:empty{display:none}
+@media(max-width:980px){
+ header{grid-template-columns:1fr auto;gap:6px;padding:10px 0}
+ #importInfo{grid-area:2/1/3/3}
+ .hero p{max-width:49%;font-size:14px}
+ .hero svg{width:52%}
+}
+@media(max-width:780px){
+ .hero{padding:16px 4% 36px}
+ .hero svg{right:-10%;width:57%;opacity:1}
+ h1{font-size:clamp(30px,8vw,42px)}
+ #search{margin:-22px 2% 10px;padding:11px;gap:8px}
+ #search input,#search select,#refresh{height:44px}
+}
+@media(max-width:510px){
+ header{grid-template-columns:1fr;justify-items:center}
+ #account{width:100%;justify-self:center;min-height:42px}
+ #importInfo{grid-area:3/1;font-size:12px}
+ .hero svg{right:-21%;width:52%}
+ .hero p{max-width:65%;font-size:13px}
+ .over{font-size:10px}
+ #search{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #search input,#search select{font-size:16px;padding:6px}
+ #refresh{font-size:13px;padding:6px;gap:4px}
+}
+.offer{font-size:13px;line-height:1.55}.offer b,article div:nth-child(3) b{font-size:14px}.offer+.offer{margin-top:7px;border-top:1px solid #eee;padding-top:6px}.offer a{padding:0}#artistNames{list-style:none;padding:0;max-height:58vh;overflow:auto}#artistNames li{border-bottom:1px solid #e6e5df;padding:8px 0}#syncNote:empty{display:none}#artistsButton{font-weight:550}#artistDialog{width:min(520px,94%)}@media(max-width:780px){nav{gap:9px}nav button{font-size:14px}}article .newtag{color:#ae3a14;font-size:12px;margin-left:6px}article button[aria-pressed=true]{color:#a63b09;background:#fff0dd}article .actions button:first-child{font-size:18px;line-height:1.2}
+</style>
+<header><strong><svg width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="10" fill="#ff6836"/><path d="M6 14v4m5-9v14m5-18v22m5-16v10m5-7v4" stroke="#191d19" stroke-width="2.6" stroke-linecap="round"/></svg>Konzertradar</strong><div id="importInfo" role="status"></div><button id="account">Meine Spotify-Künstler importieren</button></header>
+<main><section class="hero"><svg id="art" viewBox="0 21 620 280" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"></svg><div class="over">DEIN LIVE-KALENDER</div><h1>Konzertradar</h1><p>Deine Spotify-Künstler auf Tour in deiner Nähe.</p></section>
+<form id="search"><label>Ausgangsort<input required id="city" value="Braunschweig"></label><label>Suchradius (km)<input type="number" min="1" max="2000" id="km" value="50" required aria-label="Suchradius in Kilometern"></label><label>Zeitraum<select id="months"><option value="1">1 Monat</option><option value="3">3 Monate</option><option value="6">6 Monate</option><option value="12" selected>12 Monate</option><option value="24">24 Monate</option></select></label><button class="dark" id="refresh"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11a9 9 0 1 0-2 7M21 4v7h-7"/></svg>Aktualisieren</button></form>
+<div class="row" style="margin-bottom:10px"><small id="report" class="muted" role="status"></small></div>
+<nav><button class="on" id="all">Konzerte</button><button id="saved">Merkliste</button><button id="artistsButton">Künstler</button><label><input type="checkbox" id="sold" checked> Ausverkaufte anzeigen</label></nav>
+<p id="syncNote" class="muted" role="status"></p><p id="msg" role="status"></p><section id="list"></section>
+<div class="row"><details id="sources"><summary>Quellen &amp; Datenstand</summary><div id="status"></div></details><button id="options">Einstellungen</button></div>
+<footer>Ortsdaten © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Routen über OSRM · Merkliste, Künstlerliste und Ergebnisse bleiben in diesem Browser.</footer></main>
+<dialog id="artistDialog"><div class="row"><h2 id="artistCount">Meine Künstler</h2><button id="artistClose" aria-label="Schließen">✕</button></div><ul id="artistNames"></ul></dialog><dialog id="settings"><div class="row"><h2>Dein Radar</h2><button id="close" aria-label="Schließen">✕</button></div>
+<p>Spotify gibt nur die Liste der Künstler frei, denen du folgst.</p>
+<details open id="setup"><summary>Spotify einrichten</summary><p>In deiner App im <a target="_blank" href="https://developer.spotify.com/dashboard">Spotify Dashboard</a> diese Redirect-URI speichern</p><code id="callback"></code><label>Öffentliche Client-ID<input id="cid" autocomplete="off" placeholder="Kein Client-Secret"></label><button class="dark" id="login">Anmelden und Künstler importieren</button> <button id="logout">Trennen</button></details>
+<p id="error" role="alert"></p>
+<p class="muted">Beim Aktualisieren erhalten Eventim und MusicBrainz Künstlernamen, OpenStreetMap erhält Ortsangaben und OSRM Koordinaten. Ticketstatus laut Suchergebnis. Bitte prüfe die Verfügbarkeit beim Anbieter.</p><button id="clearData">Lokale Daten löschen</button>
+<button class="orange" id="save">Speichern</button></dialog>
+<script type="module">
+const $=id=>document.getElementById(id), E=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),enc=encodeURIComponent
+let art='<circle cx="455" cy="151" r="209" fill="#20211e"/>'
+for(let r=38;r<210;r+=6)art+='<circle cx="455" cy="151" r="'+r+'" fill="none" stroke="#ff9764" opacity=".27"/>'
+art+='<circle cx="455" cy="151" r="71" fill="#ffcf83"/><circle cx="455" cy="151" r="11" fill="#20211e"/>'
+for(let i=0;i<78;i++){let h=5+Math.pow(Math.sin(i*.21),2)*Math.abs(Math.cos(i*7))*104*Math.min(1,i/22);art+='<rect x="'+(80+i*7)+'" y="'+(181-h/2)+'" width="4" height="'+h+'" rx="2" fill="'+(i<25?'#22231f':'#fff4df')+'"/>'}
+$('art').innerHTML=art
+const callback=new URL('./',location.href).href
+const mem=sessionStorage
+const db=await new Promise((resolve,reject)=>{
+ const req=indexedDB.open('Konzertradar',1)
+ req.onupgradeneeded=()=>req.result.createObjectStore('data')
+ req.onsuccess=()=>resolve(req.result)
+ req.onerror=()=>reject(req.error)
+}).catch(()=>{ $('msg').textContent='Lokaler Speicher blockiert. Bitte Website-Daten erlauben.';throw Error('IndexedDB') })
+const dataStore=await new Promise((resolve,reject)=>{
+ const req=db.transaction('data').objectStore('data').get('profile')
+ req.onsuccess=()=>resolve(req.result||{})
+ req.onerror=()=>reject(req.error)
+})
+function commit(){
+ const tx=db.transaction('data','readwrite')
+ tx.objectStore('data').put(dataStore,'profile')
+ tx.onabort=()=>{$('msg').textContent='Speichern fehlgeschlagen. Bitte Speicherplatz prüfen.'}
+ return tx
+}
+const store=new Proxy(dataStore,{set(obj,k,v){obj[k]=v;commit();return true}})
+const read=k=>JSON.parse(store[k]||'{}'),write=(k,v)=>store[k]=JSON.stringify(v)
+$('clearData').onclick=()=>{
+ if(busy||!confirm('Alle lokalen Konzerte, Merkliste, Künstler und Einstellungen löschen?'))return
+ for(const k of Object.keys(dataStore))delete dataStore[k]
+ for(const k of ['access','refresh','until','v','state'])delete mem[k]
+ commit().oncomplete=()=>location.replace(callback)
+}
+let state=read('radar'),historyData=state.events||[],times=state.times||{},stars=state.stars||{},tab=false,errors={},busy=false
+function persist(){write('radar',{events:historyData,times,stars})}
+for(let id of ['city','km','months','cid'])if(store[id])$(id).value=store[id]
+$('callback').textContent=callback
+function settings(){ $('settings').showModal() }
+$('options').onclick=settings
+function snapshot(){return store.spotifyArtists?read('spotifyArtists'):null}
+function showImport(){
+ let data=snapshot()
+ if(data)times.Spotify=data.at
+ else delete times.Spotify
+ $('importInfo').textContent=data?data.names.length+' Künstler · Letzter Import am '+new Date(data.at).toLocaleString('de-DE'):'Noch keine Künstler importiert'
+ $('logout').hidden=!mem.access
+ $('login').disabled=$('account').disabled=$('refresh').disabled=busy
+}
+async function importArtists(){
+ if(busy)return
+ busy=true;showImport()
+ $('importInfo').textContent='Spotify-Künstler werden importiert …'
+ try{
+ let names=await artists()
+ write('spotifyArtists',{names,at:Date.now()})
+ errors={};$('report').textContent=''
+ $('msg').textContent=names.length?'Import abgeschlossen. Mit „Aktualisieren“ die Konzerte neu abrufen.':'Import abgeschlossen. Du folgst derzeit keinen Künstlern.'
+ }catch(err){
+ $('msg').textContent='Import fehlgeschlagen. '+err.message+' Der bisherige Stand bleibt erhalten.'
+ if(/401|Anmeldung erneuern/.test(err.message)){delete mem.access;delete mem.refresh;$('error').textContent='Bitte erneut bei Spotify anmelden.';settings()}
+ }finally{busy=false;render()}
+}
+$('account').onclick=()=>{
+ if(busy)return
+ if(mem.access)return importArtists()
+ if(!store.cid)return settings()
+ return $('login').click()
+}
+$('close').onclick=()=>$('settings').close()
+function save(){for(let id of ['city','km','months','cid'])store[id]=$(id).value.trim()}
+$('save').onclick=()=>{save();$('settings').close();render()}
+$('logout').onclick=()=>{for(let key of ['access','refresh','until','v','state'])delete mem[key];$('settings').close();render()}
+const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replaceAll('+','-').replaceAll('/','_').replaceAll('=','')
+$('login').onclick=async()=>{
+ save()
+ if(!/^[a-f0-9]{32}$/i.test(store.cid))return $('error').textContent='Bitte die 32-stellige Spotify Client-ID eintragen.'
+ mem.v=b64(crypto.getRandomValues(new Uint8Array(48)));mem.state=crypto.randomUUID()
+ let challenge=b64(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(mem.v)))
+ location.href='https://accounts.spotify.com/authorize?'+new URLSearchParams({response_type:'code',client_id:store.cid,scope:'user-follow-read',redirect_uri:callback,state:mem.state,code_challenge_method:'S256',code_challenge:challenge})
+}
+async function token(args){
+ let r=await fetch('https://accounts.spotify.com/api/token',{method:'POST',body:new URLSearchParams({client_id:store.cid,...args})})
+ if(!r.ok)throw Error('Spotify-Anmeldung erneuern')
+ let d=await r.json()
+ if(d.scope&&d.scope.trim()!='user-follow-read')throw Error('Unerwartete Spotify-Berechtigungen')
+ mem.access=d.access_token;mem.until=Date.now()+d.expires_in*1000;if(d.refresh_token)mem.refresh=d.refresh_token
+}
+async function artists(){
+ if(Date.now()>Number(mem.until)-60000)await token({grant_type:'refresh_token',refresh_token:mem.refresh})
+ let out=[],after='',total,ids=new Set(),cursors=new Set()
+ do{
+ let r=await fetch('https://api.spotify.com/v1/me/following?type=artist&limit=50'+(after?'&after='+enc(after):''),{headers:{Authorization:'Bearer '+mem.access},cache:'no-store'})
+ if(!r.ok)throw Error('Spotify HTTP '+r.status+' – Anmeldung prüfen')
+ let a=(await r.json()).artists
+ total??=a?.total
+ if(!Number.isInteger(total)||total<0||a.total!==total||!Array.isArray(a.items)||!('next' in a))throw Error('Unvollständige Künstlerliste')
+ for(let x of a.items){
+ if(!x.id||ids.has(x.id)||typeof x.name!=='string'||!x.name.trim())throw Error('Ungültige oder doppelte Einträge')
+ ids.add(x.id);out.push(x.name.trim())
+ }
+ if(a.next===null){if(out.length!==total)throw Error('Unvollständige Künstlerliste');break}
+ after=a.cursors?.after
+ if(!after||cursors.has(after)||!a.items.length||out.length>=total)throw Error('Unvollständige Künstlerliste')
+ cursors.add(after)
+ }while(after)
+ return out
+}
+const wait=ms=>new Promise(r=>setTimeout(r,ms)),norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/[^\p{L}\d]+/gu,' ').trim()
+async function get(url,opts={}){
+ let r=await fetch(url,{credentials:'omit',signal:AbortSignal.timeout(11000),...opts})
+ if(!r.ok&&!(opts.redirect=="manual"&&r.status>=300&&r.status<400))throw Error('HTTP '+r.status)
+ return r
+}
+const json=async url=>(await get(url)).json()
+async function api(path,p={}){
+ const q=new URLSearchParams(p)
+ let val=k=>q.get(k)||'',num=k=>Number(val(k)),point=k=>val(k).split(',').map(Number).join(',')
+ if(path=='eventim')return eventimProducts(val('artist'),val('start'),val('end'),JSON.parse(val('cities')||'[]'))
+ if(path=='geo'){
+ let d=await json('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&accept-language=de&q='+enc(val('q')))
+ if(!d[0])throw Error('Ort nicht gefunden')
+ return [Number(d[0].lon),Number(d[0].lat)]
+ }
+ if(path=='route')return Math.round((await json('https://router.project-osrm.org/route/v1/driving/'+point('from')+';'+point('to')+'?overview=false')).routes[0].distance/100)/10
+ if(path=='mb'){
+ let names=JSON.parse(val('artists')).slice(0,12)
+ let query='('+names.map(n=>'artist:"'+n.replace(/["\\]/g,'')+'"').join(' OR ')+') AND begin:['+val('start')+' TO '+val('end')+']'
+ let d=await json('https://musicbrainz.org/ws/2/event/?fmt=json&limit=100&offset='+num('offset')+'&query='+enc(query))
+ return {count:d.count,events:d.events.map(x=>{
+ let rel=x.relations||[],v=rel.find(t=>t.place)?.place||x['place-relation-list']?.[0]?.place||{},artists=rel.filter(t=>t.artist).map(t=>t.artist.name)
+ return {id:x.id,name:x.name,names:artists,date:x['life-span']?.begin,time:x.time?.slice(0,5),venue:v.name,city:v.area?.name||v.address,lat:v.coordinates?.latitude,lon:v.coordinates?.longitude,status:x.cancelled?'cancelled':'',url:'https://musicbrainz.org/event/'+x.id,ticket:'Unbekannt'}
+ })}
+ }
+ throw Error('Nicht eingerichtet')
+}
+async function eventimProducts(artist,start,end,cities){
+ const date=/^\d{4}-\d{2}-\d{2}$/
+ if(!artist||artist.length>180||!date.test(start)||!date.test(end)||start>end)throw Error('Eventim: Suchparameter')
+ const query=new URLSearchParams({webId:'web__eventim-de',language:'de',search_term:artist,top:'50',date_from:start,date_to:end})
+ if(!Array.isArray(cities)||cities.length>30||cities.some(c=>typeof c!=='string'||c.length>100))throw Error('Städtefilter')
+ for(const city of cities)query.append('city_names',city)
+ const res=await get('https://public-api.eventim.com/websearch/search/api/exploration/v1/products?'+query,{cache:'no-store'})
+ const data=await res.json()
+ if(!Array.isArray(data.products)||!Number.isInteger(data.totalResults))throw Error('Eventim: Datenformat')
+ const key=s=>String(s||'').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim()
+ const events=[]
+ for(const p of data.products){
+  const show=p.typeAttributes?.liveEntertainment,v=show?.location,dt=show?.startDate
+  if(!v?.name||!v.city||!dt||!p.productId||!date.test(dt.slice(0,10))||dt.slice(0,10)<start||dt.slice(0,10)>end)continue
+  if(!p.attractions?.some(a=>key(a.name)===key(artist)))continue
+  if(/\b(upgrade|vip|premium arrangement|parkticket|parkplatz|backstage pass|zusatzticket|shuttlebus)\b/i.test(p.name)||p.link?.includes('#tab='))continue
+  if(!/^https:\/\/(?:www\.)?eventim\.de\/event\/[^/?#]+\/?$/.test(p.link)||!p.link.split('/').filter(Boolean).pop().endsWith('-'+p.productId))continue
+  let status=p.status||'',ticket='Unbekannt'
+  if(/soldout|ausverkauft/i.test(status))ticket='Ausverkauft'
+  else if(p.inStock===true&&status==='Available')ticket='Verfügbar'
+  else if(p.inStock===true&&status==='LimitedAvailability')ticket='Restkarten'
+  events.push({festival:p.categories?.some(c=>/festival/i.test(c.name))||/festival/i.test(p.name),price:typeof p.price==='number'?p.price:null,from:true,currency:p.currency||'EUR',artist,id:'eventim-'+p.productId,name:p.name,date:dt.slice(0,10),time:dt.slice(11,16),city:v.city,venue:v.name,approx:v.geoLocation?[v.geoLocation.longitude,v.geoLocation.latitude]:null,status,ticket,url:p.link,verified:true,src:'Eventim',sourceOnly:false})
+ }
+ const total=data.totalResults,truncated=total>data.products.length,groups=[]
+ // City facets let us divide the entire result set without relying on capped pagination.
+ const bins=data.facets?.find(f=>f.name==='cities')?.facetItems||[]
+ if(truncated&&(total>180||start===end)&&bins.length>1&&bins.every(b=>b.value&&Number.isInteger(b.count)&&b.count>0)&&bins.reduce((n,b)=>n+b.count,0)===total&&new Set(bins.map(b=>b.value)).size===bins.length){
+  const seen=new Map()
+  for(const p of data.products){
+   const city=p.typeAttributes?.liveEntertainment?.location?.city
+   seen.set(city,(seen.get(city)||0)+1)
+  }
+  for(const b of bins.sort((a,b)=>b.count-a.count)){
+   if(seen.get(b.value)===b.count)continue
+   let g=groups.find(g=>g.count+b.count<=50&&g.cities.length<10)
+   if(!g){g={cities:[],count:0};groups.push(g)}
+   g.cities.push(b.value);g.count+=b.count
+  }
+ }
+ return {events,truncated,groups,total}
+}
+function stamp(k){times[k]=Date.now()}
+async function check(k,f){
+ try{let v=await f();stamp(k);return v}catch(e){errors[k]=e.message;return null}
+}
+function dist([a,b],[x,y]){
+ let z=Math.PI/180
+ return 12742*Math.asin(Math.sqrt(Math.sin((b-y)*z/2)**2+Math.cos(b*z)*Math.cos(y*z)*Math.sin((a-x)*z/2)**2))
+}
+let cache=read('locations'),last=0
+async function geo(q){
+ if(norm(q)=='braunschweig')return [10.5268,52.264]
+ if(cache[q])return cache[q]
+ await wait(Math.max(0,last+1100-Date.now()));last=Date.now()
+ let p=await api('geo',{q});cache[q]=p;write('locations',cache);stamp('OpenStreetMap');return p
+}
+const day=d=>d.toLocaleDateString('sv-SE'),format=d=>new Date(d+'T12:00').toLocaleDateString('de-DE',{day:'2-digit',month:'short',year:'numeric'})
+const identity=e=>JSON.stringify([norm(e.artist),e.date,norm(e.city),norm(e.venue)])
+const week=7*86400000
+let firstSeen=read('firstSeen')
+function remember(e,prev){
+ const id=identity(e)
+ const first=prev?.firstSeen??firstSeen[id]??(prev?0:Date.now())
+ firstSeen[id]=first
+ return first
+}
+function isNew(e,now=Date.now()){return !!e.firstSeen&&now>=e.firstSeen&&now-e.firstSeen<week}
+function priceLabel(o){
+ if(!Number.isFinite(o.price)||o.price<0)return ''
+ return (o.from?'ab ':'')+o.price.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' '+(o.currency==='EUR'?'€':o.currency||'€')
+}
+function offerList(e){
+ if(!e||e.old||e.sourceOnly||e.src==='MusicBrainz'||!/^https:\/\//.test(e.url))return []
+ let host=new URL(e.url).hostname.replace(/^www\./,'')
+ let provider=host.endsWith('eventim.de')?'Eventim':host.includes('ticketmaster.')?'Ticketmaster':host.includes('reservix.')?'Reservix':host
+ return [{provider,url:e.url,ticket:e.ticket,price:e.price,from:e.from,currency:e.currency,verified:e.verified}]
+}
+function combine(a,b){
+ let map=new Map()
+ for(const x of [...a,...b]){
+  const old=map.get(x.url)
+  if(!old||x.verified&&!old.verified||x.ticket!=='Unbekannt'&&old.ticket==='Unbekannt')map.set(x.url,x)
+ }
+ return [...map.values()]
+}
+function overall(e){
+ if(e.old||/cancel/i.test(e.status))return 'Unbekannt'
+ const offers=e.offers||[]
+ if(!offers.length)return e.ticket
+ for(let label of ['Verfügbar','Restkarten'])if(offers.some(o=>o.ticket===label))return label
+ return offers.every(o=>o.ticket==='Ausverkauft')?'Ausverkauft':'Unbekannt'
+}
+function offerHTML(e){
+ const offers=e.offers?.length?e.offers:offerList(e)
+ const parts=offers.filter(o=>/^https:\/\//.test(o.url)).map(o=>{
+ const live=!e.old&&!/cancel/i.test(e.status)
+ let ticket=live?o.ticket:'Unbekannt',price=live?priceLabel(o):''
+ return '<div class="offer"><b class="'+E(ticket)+'">'+E(ticket)+'</b>'+(price?' · '+E(price):'')+'<br><a href="'+E(o.url)+'" target="_blank" rel="noreferrer">'+E(o.provider)+' ↗</a></div>'
+ })
+ if(!parts.length)parts.push('<b>Unbekannt</b>'+(/^https:\/\//.test(e.url)?' <a target="_blank" rel="noreferrer" href="'+E(e.url)+'">Quelle ↗</a>':'')+'<br><a target="_blank" rel="noreferrer" href="https://www.google.com/search?q='+enc(e.artist+' '+e.city+' '+e.date+' Tickets')+'">Tickets suchen</a>')
+ if(!offers.some(o=>o.provider==='Eventim'))parts.push('<a target="_blank" rel="noreferrer" href="https://www.eventim.de/search/?searchterm='+enc(e.artist+' '+e.city)+'">Eventim-Suche ↗</a>')
+ return parts.join('')
+}
+function updateFavorite(op,event){
+ if(!event)return
+ if(op==='add')stars[event.key]=true
+ else delete stars[event.key]
+ persist()
+ $('syncNote').textContent=op==='add'?'In diesem Browser gemerkt.':'Aus der Merkliste entfernt.'
+ render()
+}
+$('artistsButton').onclick=()=>{
+ const artists=[...(snapshot()?.names||[])].sort((a,b)=>a.localeCompare(b,'de',{sensitivity:'base',numeric:true}))
+ $('artistCount').textContent='Meine Künstler · '+artists.length
+ $('artistNames').innerHTML=artists.length?artists.map(n=>'<li>'+E(n)+'</li>').join(''):'Bitte zuerst deine Spotify-Künstler importieren.'
+ $('artistDialog').showModal()
+}
+$('artistClose').onclick=()=>$('artistDialog').close()
+function stale(e){return {...e,old:true,ticket:'Unbekannt',verified:false,change:'Unbestätigt · Möglicherweise veraltet'}}
+function merge(e,prev){
+ let move=prev&&prev.date!==e.date,changed=prev&&norm(prev.venue)!=norm(e.venue)
+ let change=/cancel/i.test(e.status)?'Abgesagt':move||/reschedul|postpon/i.test(e.status)?'Verschoben':changed?'Neuer Veranstaltungsort':''
+ return {...e,firstSeen:remember(e,prev),checkedAt:Date.now(),key:prev?.key||crypto.randomUUID(),previous:e.previous||prev?.previous||(move?prev.date:null),change,ticket:change==='Abgesagt'?'Unbekannt':e.ticket}
+}
+function eventimURL(raw){
+ try{let u=new URL(raw);return ['www.eventim.de','eventim.de'].includes(u.hostname)&&u.protocol==='https:'&&/^\/event\/[^/]+/.test(u.pathname)?u.origin+u.pathname:''}catch{return ''}
+}
+function eventimMatch(a,b){
+ return norm(a.artist)===norm(b.artist)&&norm(a.city)===norm(b.city)&&(a.date===b.date||a.date===b.previous||b.date===a.previous)&&(!a.time||!b.time||a.time===b.time)&&(!a.venue||!b.venue||norm(a.venue)===norm(b.venue)||norm(a.venue).includes(norm(b.venue))||norm(b.venue).includes(norm(a.venue)))
+}
+async function eventimSearch(names,items,old,known,start,end){
+ const todo=[...new Set(names)],found=new Map(),failures=[]
+ let checked=0,next=0,stopped=false,slot=0
+ async function scan(artist){
+  const ranges=[[start,end,[],null]]
+  let count=0
+  while(ranges.length){
+   if(stopped)throw Error('unterbrochen')
+   if(++count>96)throw Error('zu viele Teilsuchen')
+   const [from,to,cities,expected]=ranges.pop()
+   const now=Date.now(),delay=Math.max(0,slot-now)
+   slot=now+delay+320
+   if(delay)await wait(delay)
+   if(stopped)throw Error('unterbrochen')
+   const {events,truncated,groups,total}=await api('eventim',{artist,start:from,end:to,...(cities.length?{cities:JSON.stringify(cities)}:{})})
+   for(const item of events)found.set(item.id,item)
+   if(expected!==null&&total!==expected)throw Error('abweichende Trefferzahl')
+   if(!truncated)continue
+   if(groups?.length){
+    for(const g of groups)ranges.push([from,to,g.cities,g.count])
+   }else{
+    if(from===to)throw Error('Tageslimit am '+from)
+    const middle=Math.floor((Date.parse(from)+Date.parse(to))/172800000)
+    const iso=i=>new Date(i*86400000).toISOString().slice(0,10)
+    ranges.push([iso(middle+1),to,cities,null],[from,iso(middle),cities,null])
+   }
+  }
+ }
+ async function processQueue(){
+  while(!stopped&&next<todo.length){
+   const artist=todo[next++]
+   $('report').textContent='Eventim · '+checked+' von '+todo.length+' vollständig geprüft'
+   $('msg').textContent='Prüfe '+artist+' …'
+   try{await scan(artist);checked++}
+   catch(e){
+    failures.push(artist+' ('+e.message+')')
+    if(/403|429/.test(e.message)||/503|timeout|Abruf fehlgeschlagen/i.test(e.message)&&failures.length>=4&&!checked)stopped=true
+   }
+  }
+ }
+ await Promise.all([processQueue(),processQueue()])
+ const summary=checked+' von '+todo.length+' vollständig geprüft'+(todo.length?' ('+(100*checked/todo.length).toLocaleString('de-DE',{maximumFractionDigits:1})+' %)':'')
+ if(failures.length)errors.Eventim=summary+' · Unvollständig — '+failures.join(', ')+(next<todo.length?' · Ausstehend — '+todo.slice(next).join(', '):'')
+ else if(checked)stamp('Eventim')
+ $('report').textContent='Eventim · '+summary
+ return [...found.values()]
+}
+async function run(){
+ if(busy)return
+ save()
+ let data=snapshot()
+ if(!data){$('msg').textContent='Bitte zuerst „Meine Spotify-Künstler importieren“ wählen.';return}
+ let names=data.names
+ if(!names.length&&!Object.keys(stars).length){$('msg').textContent='Die importierte Liste ist leer. Bitte bei Bedarf erneut importieren.';return}
+ busy=true;errors={};$('report').textContent='';$('msg').textContent='Konzerte werden aktualisiert …'
+ 
+ let old=historyData.filter(e=>names.includes(e.artist)||stars[e.key])
+ try{
+ historyData=old.map(stale);persist();render()
+ let center=await check('OpenStreetMap',()=>geo(store.city))
+ if(!center)throw Error('Bitte Ausgangsort prüfen.')
+ let now=new Date(),start=day(now);now.setMonth(now.getMonth()+Number(store.months));let end=day(now),radius=+store.km
+ let candidates=[],known=old.filter(e=>stars[e.key])
+ function add(list,src){
+ for(let e of list){
+ let match=names.find(n=>e.names?.some(a=>norm(a)===norm(n))||(' '+norm(e.name)+' ').includes(' '+norm(n)+' '))
+ if(e.names?.length)match=names.find(n=>e.names.some(a=>norm(a)===norm(n)));if(!match&&e.names?.length&&!known.some(k=>k.url===e.url))continue; if(!match&&!known.some(k=>k.id===e.id||k.url===e.url))continue
+ if((e.festival||/festival/i.test(e.name))&&!e.names?.some(a=>names.some(n=>norm(n)===norm(a))||known.some(k=>k.url===e.url&&norm(a)===norm(k.artist))))continue
+ if(!/^\d{4}-\d\d-\d\d$/.test(e.date)){errors[src]='Unvollständiges Datum';continue}
+ candidates.push({...e,artist:match||known.find(k=>k.url===e.url||k.id===e.id)?.artist||e.name,src})
+ }}
+ const tracked=known.filter(e=>!names.includes(e.artist)&&eventimURL(e.url))
+ const eventimJob=eventimSearch([...names,...tracked.map(e=>e.artist)],[],old,known,start,end)
+ const otherJob=(async()=>{
+ if(names.length)await check('MusicBrainz',async()=>{
+ for(let i=0;i<names.length;i+=12){
+ $('msg').textContent='Konzertsuche · '+Math.min(i+12,names.length)+' von '+names.length+' Künstlern'
+ for(let offset=0;;offset+=100){
+ if(i||offset)await wait(1100)
+ let d=await api('mb',{artists:JSON.stringify(names.slice(i,i+12)),start,end,offset})
+ add(d.events,'MusicBrainz');if(offset+100>=d.count||!d.events.length)break
+ }
+ }
+ })
+ })()
+ const [additions]=await Promise.all([eventimJob,otherJob])
+ for(let extra of additions){
+ // Eventim liefert häufig Stadtkoordinaten. Für die Strecke den konkreten Spielort auflösen.
+ if(extra.approx?.every(Number.isFinite)&&dist(center,extra.approx)>radius+35&&!known.some(x=>x.id===extra.id||eventimMatch(x,extra)))continue
+ if(!names.includes(extra.artist)&&!tracked.some(e=>e.id===extra.id||e.url===extra.url))continue
+ let pos=candidates.findIndex(x=>eventimMatch(x,extra))
+ if(pos<0){if(names.includes(extra.artist)||known.some(k=>k.url===extra.url))candidates.push(extra);continue}
+ let base=candidates[pos]
+ candidates[pos]={...base,...extra,offers:combine(base.offers||offerList(base),offerList(extra)),venue:base.venue||extra.venue,sourceOnly:false,lat:extra.lat||base.lat,lon:extra.lon||base.lon,status:/cancel/i.test(base.status)?base.status:extra.status}
+ }
+ let rows=[],seen=new Set()
+ for(let e of candidates){
+ let same=x=>((e.src==='Eventim'||x.src==='Eventim')&&(eventimMatch(x,e)||eventimURL(x.url)&&eventimURL(x.url)===eventimURL(e.url)))||x.src===e.src&&x.id===e.id||x.url&&x.url===e.url&&x.date===e.date||norm(x.artist)===norm(e.artist)&&norm(x.venue)===norm(e.venue)&&norm(x.city)===norm(e.city)&&(x.date===e.date||x.date===e.previous)
+ let prev=old.find(same),fav=prev&&stars[prev.key]
+ if(!fav&&(e.date<start||e.date>end))continue
+ let dupe=rows.find(same)
+ if(dupe){
+  dupe.offers=combine(dupe.offers||offerList(dupe),e.offers||offerList(e))
+  if(/cancel/i.test(e.status)){dupe.change='Abgesagt';dupe.status=e.status}
+  dupe.ticket=overall(dupe)
+  continue
+ }
+ $('msg').textContent='Prüfe '+e.artist+' · '+(e.city||e.venue||'Spielort')
+ let dest=e.lon&&e.lat?[+e.lon,+e.lat]:e.city||e.venue?await check('OpenStreetMap',()=>geo([e.venue,e.city].filter(Boolean).join(', '))):null
+ if(!dest&&e.src==='Eventim'&&e.approx?.every(Number.isFinite)&&e.approx.length===2&&dist(center,e.approx)<=radius){
+ dest=e.approx;e.estimated=true
+ }else e.estimated=false
+ if(!dest){errors['Standort']=[errors['Standort'],[e.venue,e.city].filter(Boolean).join(', ')||'Ort fehlt'].filter(Boolean).join(' · ');if(!fav)continue}
+ let inside=dest&&dist(center,dest)<=radius&&e.date>=start&&e.date<=end
+ if(!inside&&!fav)continue
+ let route=null
+ if(dest&&!e.estimated){
+  const key='drive:'+center+'>'+dest
+  route=cache[key]??await check('OSRM',()=>api('route',{from:center,to:dest}))
+  if(Number.isFinite(route)&&cache[key]==null){cache[key]=route;write('locations',cache)}
+ }
+ let item=merge({...e,inside,route,dest,center,offers:e.offers||offerList(e)},prev)
+ item.ticket=overall(item)
+ seen.add(item.key);rows.push(item)
+ }
+ for(let e of old)if(!seen.has(e.key)&&(stars[e.key]||e.date>=start&&e.date<=end&&e.dest&&dist(center,e.dest)<=radius)){
+ rows.push({...stale(e),inside:e.date>=start&&e.date<=end&&e.dest&&dist(center,e.dest)<=radius,route:String(center)===String(e.center)?e.route:null,center})
+ }
+ if(snapshot()?.at!==data.at)throw Error('Die Künstlerliste hat sich geändert. Bitte nochmals aktualisieren.');$('report').textContent+=' · '+rows.filter(e=>e.src==='Eventim'&&e.inside&&!e.old&&e.verified).length+' Termine im Umkreis'
+ historyData=rows;write('firstSeen',firstSeen);persist();$('msg').textContent=names.length+' Künstler · '+'Spotify-Import'+' · '+store.city+' · '+radius+' km'
+ }catch(e){$('msg').textContent=e.message}
+ finally{busy=false;$('refresh').disabled=false;render();if(Object.keys(errors).length)$('sources').open=true}
+}
+function calendar(e){
+ let esc=s=>String(s||'').replace(/[\\;,]/g,'\\$&').replace(/\r?\n/g,'\\n'),stamp=d=>d.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z'
+ let lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Konzertradar//DE','BEGIN:VEVENT','UID:'+e.key+'@konzertradar','DTSTAMP:'+stamp(new Date()),e.time?'DTSTART:'+e.date.replaceAll('-','')+'T'+e.time.replace(':','')+'00':'DTSTART;VALUE=DATE:'+e.date.replaceAll('-',''),'SUMMARY:'+esc(e.artist),'LOCATION:'+esc([e.venue,e.city].join(', ')),'END:VEVENT','END:VCALENDAR','']
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/calendar'}));a.download='Konzert-'+e.date+'.ics';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+function render(){
+ showImport();let imported=snapshot()
+ $('saved').textContent='Merkliste · '+Object.keys(stars).length
+ $('all').classList.toggle('on',!tab);$('saved').classList.toggle('on',tab)
+ let rows=historyData.filter(e=>(tab?stars[e.key]:e.inside&&imported?.names.includes(e.artist))&&($('sold').checked||e.ticket!=='Ausverkauft')).sort((a,b)=>a.date.localeCompare(b.date))
+ let welcome=!imported
+ $('list').innerHTML=rows.length?'':'<div class="empty"><h2>'+(tab?'Keine gemerkten Konzerte':welcome?'Wem folgst du auf Spotify?':busy?'Suche läuft …':Object.keys(errors).length?'Keine bestätigten Treffer in dieser Ansicht':'Keine Konzerte in dieser Ansicht')+'</h2><p>'+(tab?'Mit dem Stern am Konzert merkst du dir einen Termin.':welcome?'Verbinde Spotify, um die Tourdaten deiner Künstler zu finden. Der Radar liest nur deine Künstlerliste.':'Prüfe den Suchradius, die Filter und den Datenstand der Quellen.')+'</p>'+(welcome&&!tab?'<button class="orange" id="connect">Meine Spotify-Künstler importieren</button>':'')+'</div>'
+ if($('connect'))$('connect').onclick=$('account').onclick
+ for(let e of rows){
+ let el=document.createElement('article'),ticket=e.old?'Unbekannt':e.ticket
+ let nav='https://www.google.com/maps/dir/?api=1&travelmode=driving&origin='+enc(e.center?.length?[...e.center].reverse().join(','):$('city').value)+'&destination='+enc(e.dest&&!e.estimated?[...e.dest].reverse().join(','):e.venue+' '+e.city)
+ el.innerHTML='<div>'+E(format(e.date))+'<br>'+E(e.time)+'</div><div><b>'+E(e.artist)+'</b>'+(isNew(e)?'<span class="newtag">Neu</span>':'')+(e.festival?'<br>'+E(e.name):'')+'<br>'+E([e.venue,e.city].filter(Boolean).join(' · '))+'<div class="tag">'+E(e.change)+(e.previous?' · ursprünglich '+E(format(e.previous)):'')+'</div></div><div>'+offerHTML(e)+'</div><div class="actions"><button aria-label="Merkliste" aria-pressed="'+!!stars[e.key]+'">'+(stars[e.key]?'★':'☆')+'</button><button>ICS</button><a href="'+nav+'" target="_blank" rel="noreferrer">Route</a></div><div>'+(e.route==null?'–':E(e.route.toLocaleString('de-DE'))+' km')+'</div>'
+ if(e.estimated)el.children[1].append(' · Standort geschätzt')
+ let [fav,ics]=el.querySelectorAll('button')
+ fav.onclick=async()=>{fav.disabled=true;$('syncNote').textContent='Merkliste wird gespeichert …';await updateFavorite(stars[e.key]?'remove':'add',e);fav.disabled=false};ics.onclick=()=>calendar(e)
+ $('list').append(el)
+ }
+ $('status').innerHTML=[...new Set(['Spotify','Eventim','MusicBrainz','OpenStreetMap','OSRM',...Object.keys(times),...Object.keys(errors)])].map(k=>'<div style="overflow-wrap:anywhere"><b>'+E(k)+'</b> · '+(errors[k]?E(errors[k])+(times[k]?' · Letzte erfolgreiche Prüfung am '+new Date(times[k]).toLocaleString('de-DE'):''):times[k]?new Date(times[k]).toLocaleString('de-DE'):'Noch nicht geprüft')+'</div>').join('')+'<p>Die Suche umfasst Eventim und MusicBrainz. Die Abdeckung ist unvollständig. Ticketlinks werden nicht separat geprüft.</p>'
+ if(Object.keys(errors).length)$('msg').textContent=$('msg').textContent.split(' ⚠')[0]+' ⚠ Abfrage unvollständig – siehe Quellen.'
+}
+$('all').onclick=()=>{tab=false;$('syncNote').textContent='';render()};$('saved').onclick=()=>{tab=true;render()};$('sold').onchange=render
+$('search').onsubmit=e=>{e.preventDefault();run()}
+historyData=historyData.map(stale);render()
+try{
+ if(new URLSearchParams(location.search).has('code')||new URLSearchParams(location.search).has('error')){
+ let p=new URLSearchParams(location.search);history.replaceState(null,'',callback)
+ if(!mem.state||p.get('state')!==mem.state||!p.get('code'))throw Error('Anmeldung abgebrochen oder abgelaufen.')
+ delete mem.state
+ await token({grant_type:'authorization_code',code:p.get('code'),redirect_uri:callback,code_verifier:mem.v});delete mem.v;await importArtists()
+ }
+}catch(e){$('error').textContent=e.message;settings()}
+render()
+</script></html>
